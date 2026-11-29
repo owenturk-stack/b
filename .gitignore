@@ -1,0 +1,7 @@
+node_modules/
+.angular/
+dist/
+.vscode/
+backend/.env
+backend/data/db.json
+reset-password.js

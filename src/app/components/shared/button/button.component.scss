@@ -1,0 +1,34 @@
+.button {
+    background-color: #6200ea;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    &:hover {
+        background-color: #3700b3;
+    }
+
+    &.outlined {
+        background-color: transparent;
+        border: 2px solid #6200ea;
+        color: #6200ea;
+
+        &:hover {
+            background-color: rgba(98, 0, 234, 0.1);
+        }
+    }
+
+    &:disabled {
+        background-color: #bdbdbd; /* Disabled state color */
+        color: #ffffff;
+        cursor: not-allowed;
+    }
+}

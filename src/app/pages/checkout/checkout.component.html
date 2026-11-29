@@ -1,0 +1,101 @@
+<section class="section-shell py-16 sm:py-20">
+  <div class="grid gap-8 lg:grid-cols-[1.05fr,0.95fr]">
+    <div class="rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+      <div class="eyebrow">Checkout</div>
+      <h1 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">Start your Brandlift trial</h1>
+      <p class="mt-4 text-base leading-7 text-slate-300">Everything is ready up to payment handoff. Live charging will be enabled once your Stripe account is connected.</p>
+      <p class="mt-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100">
+        This checkout is linked to your signed-in account. The plan you pay for will be applied to that account after payment succeeds.
+      </p>
+
+      <p *ngIf="errorMessage" class="mt-6 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-100">{{ errorMessage }}</p>
+
+      <div *ngIf="isLoadingPlans" class="mt-8 text-sm text-slate-300">Loading plans...</div>
+
+      <div *ngIf="!isLoadingPlans" class="mt-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Choose one of 3 plans</p>
+        <div class="mt-4 grid gap-3">
+          <button
+            type="button"
+            *ngFor="let plan of plans"
+            (click)="selectPlan(plan.id)"
+            class="plan-card text-left"
+            [ngClass]="isPlanSelected(plan.id) ? 'plan-card-selected' : 'plan-card-default'"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-base font-semibold text-white">{{ plan.name }}</p>
+                <p class="mt-1 text-sm text-slate-300">{{ plan.description }}</p>
+              </div>
+              <div class="shrink-0 text-right">
+                <p *ngIf="plan.trialPriceEuro !== null" class="text-lg font-bold text-white">€{{ plan.trialPriceEuro | number : '1.2-2' }}</p>
+                <p *ngIf="plan.trialPriceEuro !== null" class="text-xs text-slate-300">first month</p>
+                <p *ngIf="plan.trialPriceEuro === null" class="text-lg font-bold text-white">€{{ plan.monthlyPriceEuro | number : '1.2-2' }}</p>
+                <p *ngIf="plan.trialPriceEuro === null" class="text-xs text-slate-300">per month</p>
+              </div>
+            </div>
+            <p *ngIf="plan.trialPriceEuro !== null" class="mt-2 text-xs uppercase tracking-[0.16em] text-brand-accent">Then €{{ plan.monthlyPriceEuro | number : '1.2-2' }} / month</p>
+          </button>
+        </div>
+      </div>
+
+      <form *ngIf="!isLoadingPlans" class="mt-8 space-y-5" (ngSubmit)="submitCheckout()">
+        <div>
+          <label class="form-label" for="customer-name">Full name</label>
+          <input id="customer-name" name="customerName" [(ngModel)]="form.customerName" class="form-input" required minlength="2" readonly />
+        </div>
+
+        <div>
+          <label class="form-label" for="customer-email">Business email</label>
+          <input id="customer-email" name="customerEmail" type="email" [(ngModel)]="form.customerEmail" class="form-input" required readonly />
+        </div>
+
+        <div>
+          <label class="form-label" for="business-name">Business name</label>
+          <input id="business-name" name="businessName" [(ngModel)]="form.businessName" class="form-input" required minlength="2" />
+        </div>
+
+        <label class="inline-flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">
+          <input type="checkbox" name="newsletterSubscribed" [(ngModel)]="form.newsletterSubscribed" class="mt-1 h-4 w-4 rounded border-white/20 bg-slate-900 text-brand-accent focus:ring-brand-accent" />
+          <span>Keep me subscribed to growth tips and campaign updates.</span>
+        </label>
+
+        <label class="inline-flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">
+          <input type="checkbox" name="acceptedTerms" [(ngModel)]="acceptedTerms" class="mt-1 h-4 w-4 rounded border-white/20 bg-slate-900 text-brand-accent focus:ring-brand-accent" required />
+          <span>I accept that this starts a monthly subscription after the first-month trial unless canceled before renewal.</span>
+        </label>
+
+        <button type="submit" [disabled]="isSubmitting" class="inline-flex w-full items-center justify-center rounded-full bg-brand-accent px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet disabled:cursor-not-allowed disabled:opacity-70">
+          {{ isSubmitting ? 'Preparing checkout...' : 'Continue to checkout summary' }}
+        </button>
+      </form>
+    </div>
+
+    <aside class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-panel backdrop-blur-xl sm:p-8">
+      <h2 class="text-xl font-semibold text-white">Order summary</h2>
+
+      <div *ngIf="selectedPlan as plan" class="mt-5 space-y-4 text-sm text-slate-200">
+        <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+          <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Plan</p>
+          <p class="mt-2 text-base font-semibold text-white">{{ plan.name }}</p>
+          <p class="mt-2 text-sm text-slate-300">{{ plan.description }}</p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+          <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Pricing</p>
+          <p class="mt-2 text-xl font-bold text-white" *ngIf="plan.trialPriceEuro !== null">€{{ plan.trialPriceEuro | number : '1.2-2' }} first month</p>
+          <p class="mt-2 text-xl font-bold text-white" *ngIf="plan.trialPriceEuro === null">€{{ plan.monthlyPriceEuro | number : '1.2-2' }} / month</p>
+          <p class="mt-1 text-sm text-slate-300" *ngIf="plan.trialPriceEuro !== null">Then €{{ plan.monthlyPriceEuro | number : '1.2-2' }} / month</p>
+          <p class="mt-1 text-xs uppercase tracking-[0.16em] text-slate-400">Currency: {{ plan.currency }}</p>
+        </div>
+      </div>
+
+      <p *ngIf="!selectedPlan" class="mt-5 text-sm text-slate-300">Pick a plan to view the summary.</p>
+
+      <div class="mt-6 rounded-2xl border border-brand-accent/30 bg-brand-accent/10 p-4 text-sm text-slate-100">
+        <p class="font-semibold text-white">Stripe status</p>
+        <p class="mt-2">Checkout flow is fully wired. Payment collection will activate once Stripe keys and webhooks are connected.</p>
+      </div>
+    </aside>
+  </div>
+</section>

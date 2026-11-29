@@ -1,0 +1,155 @@
+<div class="overflow-hidden pb-24">
+  <section class="section-shell relative pt-16 sm:pt-20 lg:pt-28">
+    <div class="absolute inset-x-0 top-10 -z-10 mx-auto h-[28rem] max-w-5xl rounded-full bg-brand-accent/20 blur-3xl"></div>
+    <div class="absolute right-0 top-24 -z-10 h-72 w-72 rounded-full bg-brand-violet/20 blur-3xl"></div>
+
+    <div class="glass-panel relative overflow-hidden px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-24">
+      <div class="absolute inset-0 bg-grid bg-[size:42px_42px] opacity-[0.08]"></div>
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/80 to-transparent"></div>
+
+      <div class="relative mx-auto max-w-4xl text-center">
+        <div class="eyebrow">{{ 'hero.eyebrow' | translate }}</div>
+        <h1 class="mt-8 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
+          {{ 'hero.title' | translate }}
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+          {{ 'hero.description' | translate }}
+        </p>
+
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a routerLink="/our-work" class="inline-flex min-w-[170px] items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-brand-950 transition hover:bg-slate-200">
+            {{ 'hero.exploreWork' | translate }}
+          </a>
+          <a href="#pricing" class="inline-flex min-w-[170px] items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-brand-accent hover:bg-white/10">
+            {{ 'hero.getStarted' | translate }}
+          </a>
+        </div>
+
+        <div class="mt-14 grid gap-4 sm:grid-cols-3">
+          <div *ngFor="let stat of heroStats" class="rounded-2xl border border-white/10 bg-black/20 px-5 py-6 text-left backdrop-blur">
+            <div class="text-3xl font-bold text-white">{{ stat.value | translate }}</div>
+            <p class="mt-2 text-sm leading-6 text-slate-400">{{ stat.label | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section-shell py-24 sm:py-28">
+    <div class="max-w-3xl">
+      <div class="eyebrow">{{ 'services.eyebrow' | translate }}</div>
+      <h2 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">{{ 'services.title' | translate }}</h2>
+      <p class="mt-5 text-base leading-8 text-slate-300">{{ 'services.description' | translate }}</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      <article *ngFor="let service of services" class="glass-panel relative overflow-hidden p-8">
+        <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-br opacity-80" [ngClass]="service.accent"></div>
+        <div class="relative">
+          <div class="text-sm font-semibold uppercase tracking-[0.24em] text-slate-400">{{ 'services.coreService' | translate }}</div>
+          <h3 class="mt-5 text-2xl font-semibold text-white">{{ service.name }}</h3>
+          <p class="mt-4 text-sm leading-7 text-slate-300">{{ service.description }}</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <li *ngFor="let deliverable of service.deliverables" class="flex items-start gap-3">
+              <span class="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-brand-accent"></span>
+              <span>{{ deliverable }}</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="pricing" class="section-shell py-24 sm:py-28">
+    <div class="max-w-3xl text-center mx-auto">
+      <div class="eyebrow">Pricing</div>
+      <h2 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">Simple monthly plans for local businesses.</h2>
+      <p class="mt-5 text-base leading-8 text-slate-300">Pick the support level you need: professionally designed posters and flyers, done-for-you social media setup and scheduling, and automated customer feedback forms.</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      <article *ngFor="let plan of plans" class="relative rounded-3xl border p-8 shadow-panel backdrop-blur-xl"
+        [ngClass]="plan.featured ? 'border-brand-accent bg-white/8 shadow-glow lg:-translate-y-3' : 'border-white/10 bg-white/5'">
+        <div *ngIf="plan.badge" class="absolute right-6 top-6 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em]"
+          [ngClass]="plan.featured ? 'border border-brand-accent/40 bg-brand-accent/15 text-brand-accent' : 'border border-white/20 bg-white/10 text-slate-200'">
+          {{ plan.badge }}
+        </div>
+        <h3 class="text-2xl font-semibold text-white">{{ plan.name }}</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-300">{{ plan.description }}</p>
+        <div *ngIf="plan.trialPrice && plan.originalPrice; else regularPrice" class="mt-8">
+          <div class="text-lg font-semibold text-slate-400 line-through">{{ plan.originalPrice }} / month</div>
+          <div class="mt-1 text-4xl font-extrabold text-white">{{ plan.trialPrice }}<span class="ml-2 text-sm font-medium text-slate-300">first month</span></div>
+          <div *ngIf="plan.trialNote" class="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-brand-accent">{{ plan.trialNote }}</div>
+        </div>
+        <ng-template #regularPrice>
+          <div class="mt-8 text-4xl font-extrabold text-white">{{ plan.price }}<span class="ml-2 text-sm font-medium text-slate-400">/ month</span></div>
+        </ng-template>
+        <ul class="mt-8 space-y-4 text-sm text-slate-200">
+          <li *ngFor="let feature of plan.features" class="flex items-start gap-3">
+            <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10 text-xs text-brand-accent">+</span>
+            <span>{{ feature }}</span>
+          </li>
+        </ul>
+        <a routerLink="/checkout" [queryParams]="{ planId: plan.id }" class="mt-10 inline-flex w-full items-center justify-center rounded-full px-5 py-3.5 text-sm font-semibold transition"
+          [ngClass]="plan.featured ? 'bg-white text-brand-950 hover:bg-slate-200' : 'border border-white/10 bg-white/5 text-white hover:border-brand-accent hover:bg-white/10'">
+          Buy Now
+        </a>
+      </article>
+    </div>
+
+  </section>
+
+  <section class="section-shell py-24 sm:py-28">
+    <div class="max-w-3xl">
+      <div class="eyebrow">How we work</div>
+      <h2 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">A simple process that keeps your brand visible and consistent.</h2>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      <article *ngFor="let step of processSteps" class="glass-panel relative overflow-hidden p-8">
+        <div class="text-sm font-semibold uppercase tracking-[0.24em] text-brand-accent">{{ step.step }}</div>
+        <h3 class="mt-5 text-2xl font-semibold text-white">{{ step.title }}</h3>
+        <p class="mt-4 text-sm leading-7 text-slate-300">{{ step.description }}</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="section-shell py-24 sm:py-28">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr,1.1fr] lg:items-start">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">Questions ambitious teams ask before they engage.</h2>
+        <p class="mt-5 text-base leading-8 text-slate-300">The structure below is interactive, production-ready, and easy to expand with actual sales enablement content later.</p>
+      </div>
+
+      <div class="space-y-4">
+        <article *ngFor="let item of faqs; let index = index" class="glass-panel overflow-hidden">
+          <button type="button" (click)="toggleFaq(index)" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="text-base font-semibold text-white">{{ item.question }}</span>
+            <span class="text-2xl leading-none text-brand-accent">{{ openFaqIndex === index ? '−' : '+' }}</span>
+          </button>
+          <div *ngIf="openFaqIndex === index" class="border-t border-white/10 px-6 pb-6 pt-4 text-sm leading-7 text-slate-300">
+            {{ item.answer }}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell pt-6">
+    <div class="glass-panel relative overflow-hidden px-6 py-12 sm:px-10 sm:py-14 lg:px-14">
+      <div class="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_center,rgba(91,140,255,0.18),transparent_60%)]"></div>
+      <div class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <div class="eyebrow">Ready when you are</div>
+          <h2 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">Bring sharper positioning, stronger media traction, and better social momentum into one system.</h2>
+          <p class="mt-5 text-base leading-8 text-slate-300">If your current site feels generic, your market probably sees the same thing in your brand. Brandlift fixes that.</p>
+        </div>
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <a routerLink="/contact" class="inline-flex items-center justify-center rounded-full bg-brand-accent px-6 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet">{{ 'header.bookCall' | translate }}</a>
+          <a href="#services" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-brand-accent hover:bg-white/10">Review Capabilities</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

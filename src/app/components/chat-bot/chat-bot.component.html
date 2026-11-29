@@ -1,0 +1,140 @@
+<!-- Launcher button -->
+<button
+  type="button"
+  (click)="toggle()"
+  aria-label="Open chat"
+  class="chat-launcher fixed bottom-6 left-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-accent text-white shadow-glow transition hover:bg-brand-violet focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-brand-950">
+  <!-- Chat icon -->
+  <svg *ngIf="!isOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round"
+      d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  </svg>
+  <!-- Close icon -->
+  <svg *ngIf="isOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+  </svg>
+</button>
+
+<!-- Chat window -->
+<div *ngIf="isOpen"
+  class="fixed bottom-24 left-6 z-50 flex w-[340px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-panel"
+  style="max-height: 520px;">
+
+  <!-- Header -->
+  <div class="flex items-center gap-3 border-b border-white/10 bg-slate-950/80 px-5 py-4">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-accent/20 text-brand-accent">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+    </div>
+    <div class="flex-1 min-w-0">
+      <p class="text-sm font-semibold text-white">BrandLift Support</p>
+      <p class="text-xs text-green-400">● Online</p>
+    </div>
+    <button type="button" (click)="close()" class="ml-2 text-slate-400 transition hover:text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- CHAT VIEW -->
+  <ng-container *ngIf="view === 'chat'">
+    <!-- Messages -->
+    <div #messageList class="flex-1 overflow-y-auto px-4 py-4 space-y-3" style="min-height: 180px; max-height: 260px;">
+      <div *ngFor="let msg of messages"
+        class="flex"
+        [class.justify-end]="msg.from === 'user'"
+        [class.justify-start]="msg.from === 'bot'">
+        <div class="max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-6 whitespace-pre-line"
+          [ngClass]="msg.from === 'user'
+            ? 'bg-brand-accent text-white rounded-br-sm'
+            : 'bg-white/10 text-slate-200 rounded-bl-sm'">
+          {{ msg.text }}
+        </div>
+      </div>
+
+      <div *ngIf="isReplying" class="flex justify-start">
+        <div class="rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2.5 text-sm text-slate-300">
+          BrandLift is typing...
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick replies -->
+    <div class="border-t border-white/10 px-4 py-3">
+      <p class="mb-2 text-xs text-slate-500">Quick questions</p>
+      <div class="flex flex-wrap gap-2">
+        <button *ngFor="let reply of quickReplies"
+          type="button"
+          (click)="handleQuickReply(reply)"
+          class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-brand-accent hover:bg-brand-accent/10 hover:text-white">
+          {{ reply.label }}
+        </button>
+      </div>
+
+      <form class="mt-3 flex items-center gap-2" (ngSubmit)="submitChat()">
+        <input
+          type="text"
+          name="chatInput"
+          [(ngModel)]="userInput"
+          [disabled]="isReplying"
+          maxlength="1200"
+          class="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-brand-accent focus:outline-none disabled:opacity-60"
+          placeholder="Ask a question about BrandLift..." />
+        <button
+          type="submit"
+          [disabled]="isReplying || !userInput.trim()"
+          class="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-accent px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-violet disabled:cursor-not-allowed disabled:opacity-60">
+          Send
+        </button>
+      </form>
+    </div>
+  </ng-container>
+
+  <!-- EMAIL VIEW -->
+  <ng-container *ngIf="view === 'email'">
+    <div class="flex-1 overflow-y-auto px-5 py-5">
+      <button type="button" (click)="backToChat()" class="mb-4 flex items-center gap-1 text-xs text-slate-400 transition hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to chat
+      </button>
+
+      <p class="text-sm font-semibold text-white">Send us an email</p>
+      <p class="mt-1 text-xs text-slate-400">We'll reply within 1 business day.</p>
+
+      <div *ngIf="emailSent" class="mt-4 rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-300">
+        Opening your email client…
+      </div>
+
+      <form *ngIf="!emailSent" class="mt-4 space-y-3" (ngSubmit)="submitEmail()">
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-400">Your name</label>
+          <input type="text" [(ngModel)]="emailName" name="emailName" required
+            class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-brand-accent focus:outline-none"
+            placeholder="Jane Smith" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-400">Your email</label>
+          <input type="email" [(ngModel)]="emailFrom" name="emailFrom" required
+            class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-brand-accent focus:outline-none"
+            placeholder="jane@example.com" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-medium text-slate-400">Message</label>
+          <textarea [(ngModel)]="emailMessage" name="emailMessage" required rows="3"
+            class="w-full resize-none rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-brand-accent focus:outline-none"
+            placeholder="How can we help?"></textarea>
+        </div>
+        <button type="submit"
+          class="inline-flex w-full items-center justify-center rounded-full bg-brand-accent px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet">
+          Send email
+        </button>
+      </form>
+    </div>
+  </ng-container>
+
+</div>

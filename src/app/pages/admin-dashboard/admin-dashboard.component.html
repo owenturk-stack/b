@@ -1,0 +1,351 @@
+<section class="section-shell py-16 sm:py-20">
+  <div *ngIf="replySentPopupMessage" role="status" aria-live="polite" class="fixed right-4 top-4 z-50 flex max-w-md items-start gap-4 rounded-xl border border-green-400/40 bg-slate-950 px-5 py-4 text-sm text-green-100 shadow-2xl">
+    <span class="flex-1">{{ replySentPopupMessage }}</span>
+    <button type="button" (click)="dismissReplySentPopup()" aria-label="Dismiss email sent confirmation" class="text-green-200 transition hover:text-white">✕</button>
+  </div>
+
+  <div class="space-y-8">
+    <div class="rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+      <div class="eyebrow">Website appearance</div>
+      <h2 class="mt-6 text-2xl font-bold tracking-tight text-white">Seasonal themes</h2>
+      <p class="mt-4 max-w-3xl text-sm leading-7 text-slate-300">
+        Choose a default theme or schedule seasonal themes. Schedules override the default for their full start and end dates in Brussels time; afterwards the default returns. Schedules cannot overlap.
+      </p>
+      <p *ngIf="themeMessage" role="status" class="mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">{{ themeMessage }}</p>
+      <div *ngIf="themeSettings" class="mt-6 space-y-8">
+        <p class="text-sm text-slate-300">Currently active: <strong class="text-white">{{ themeName((themeService.activeTheme$ | async) || 'default') }}</strong></p>
+        <form (ngSubmit)="saveManualTheme()" class="flex flex-wrap items-end gap-3">
+          <label class="block flex-1 text-sm font-semibold text-slate-300">
+            Default theme
+            <select name="manualTheme" [(ngModel)]="selectedTheme" class="form-input mt-2">
+              <option *ngFor="let theme of themes" [value]="theme.id">{{ theme.name }}</option>
+            </select>
+          </label>
+          <button type="submit" [disabled]="isSavingTheme" class="rounded-full bg-brand-accent px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">Save default</button>
+        </form>
+
+        <form (ngSubmit)="addThemeSchedule()" class="grid gap-4 sm:grid-cols-3">
+          <label class="block text-sm font-semibold text-slate-300">
+            Scheduled theme
+            <select name="scheduledTheme" [(ngModel)]="scheduledTheme" class="form-input mt-2">
+              <option *ngFor="let theme of seasonalThemes" [value]="theme.id">{{ theme.name }}</option>
+            </select>
+          </label>
+          <label class="block text-sm font-semibold text-slate-300">
+            Start date
+            <input name="scheduleStart" type="date" required [(ngModel)]="scheduleStart" class="form-input mt-2" />
+          </label>
+          <label class="block text-sm font-semibold text-slate-300">
+            End date
+            <input name="scheduleEnd" type="date" required [(ngModel)]="scheduleEnd" class="form-input mt-2" />
+          </label>
+          <div class="sm:col-span-3">
+            <button type="submit" [disabled]="isSavingTheme" class="rounded-full bg-brand-accent px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">Add schedule</button>
+          </div>
+        </form>
+
+        <div>
+          <h3 class="text-lg font-semibold text-white">Scheduled themes</h3>
+          <p *ngIf="themeSettings.settings.schedules.length === 0" class="mt-3 text-sm text-slate-300">No themes scheduled yet.</p>
+          <ul class="mt-3 space-y-2">
+            <li *ngFor="let schedule of themeSettings.settings.schedules" class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+              <span class="text-sm text-slate-200">{{ themeName(schedule.theme) }}: {{ schedule.startDate }} to {{ schedule.endDate }}</span>
+              <button type="button" (click)="removeThemeSchedule(schedule.id)" [disabled]="isSavingTheme" [attr.aria-label]="'Remove ' + themeName(schedule.theme) + ' schedule from ' + schedule.startDate" class="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-white/15 disabled:opacity-50">Remove</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+      <div class="eyebrow">Admin Dashboard</div>
+      <h1 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">People and Subscriptions</h1>
+      <p class="mt-4 text-base leading-7 text-slate-300">View all user accounts, their subscription plans, and newsletter status.</p>
+
+      <p *ngIf="isLoading" class="mt-6 text-sm text-slate-300">Loading client records...</p>
+
+      <div class="mt-8 overflow-x-auto">
+        <table class="min-w-full divide-y divide-white/10 text-left text-sm text-slate-200">
+          <thead>
+            <tr class="text-xs uppercase tracking-[0.2em] text-slate-400">
+              <th class="px-3 py-3">Name</th>
+              <th class="px-3 py-3">Email</th>
+              <th class="px-3 py-3">Plan</th>
+              <th class="px-3 py-3">Newsletter</th>
+              <th class="px-3 py-3">Role</th>
+              <th class="px-3 py-3">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr *ngFor="let user of users">
+              <td class="px-3 py-3">{{ user.name }}</td>
+              <td class="px-3 py-3">{{ user.email }}</td>
+              <td class="px-3 py-3">
+                <div *ngIf="editingUserId !== user.id">{{ user.subscriptionPlan }}</div>
+                <select *ngIf="editingUserId === user.id" [(ngModel)]="editingUserPlan" class="rounded border border-white/20 bg-slate-900 px-2 py-1 text-sm text-white">
+                  <option *ngFor="let plan of plans" [value]="plan.name">{{ plan.name }}</option>
+                </select>
+              </td>
+              <td class="px-3 py-3">{{ user.newsletterSubscribed ? 'Subscribed' : 'Not subscribed' }}</td>
+              <td class="px-3 py-3">{{ user.isAdmin ? 'Admin' : 'User' }}</td>
+              <td class="px-3 py-3">
+                <div *ngIf="editingUserId !== user.id" class="flex gap-2">
+                  <button (click)="startEditingUserPlan(user)" class="rounded bg-brand-accent/20 px-2 py-1 text-xs text-brand-accent hover:bg-brand-accent/30">Edit</button>
+                </div>
+                <div *ngIf="editingUserId === user.id" class="flex gap-1">
+                  <button (click)="saveUserPlan()" [disabled]="isSavingUserPlan" class="rounded bg-green-500/20 px-2 py-1 text-xs text-green-400 hover:bg-green-500/30 disabled:opacity-50">Save</button>
+                  <button (click)="cancelEditingUserPlan()" class="rounded bg-red-500/20 px-2 py-1 text-xs text-red-400 hover:bg-red-500/30">Cancel</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+      <div class="eyebrow">Pricing controls</div>
+      <h2 class="mt-6 text-2xl font-bold tracking-tight text-white">Plans and sale prices</h2>
+      <p class="mt-4 max-w-3xl text-base leading-7 text-slate-300">
+        Change the normal monthly price whenever you need. Add a sale price for a discounted first month, or leave it empty to turn the sale off.
+      </p>
+
+      <div *ngIf="pricingPlans.length === 0" class="mt-6 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+        Pricing plans are not available right now.
+      </div>
+
+      <div *ngIf="pricingPlans.length > 0" class="mt-8 grid gap-4 lg:grid-cols-3">
+        <article *ngFor="let plan of pricingPlans" class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div *ngIf="editingPricingId !== plan.id">
+            <h3 class="text-lg font-semibold text-white">{{ plan.name }}</h3>
+            <p class="mt-3 text-sm text-slate-300">Normal price: <strong class="text-white">€{{ plan.monthlyPriceEuro | number: '1.2-2' }} / month</strong></p>
+            <p class="mt-1 text-sm text-slate-300">
+              Sale price:
+              <strong class="text-brand-accent">{{ plan.trialPriceEuro === null ? 'No sale' : '€' + (plan.trialPriceEuro | number: '1.2-2') + ' first month' }}</strong>
+            </p>
+            <button type="button" (click)="startEditingPricing(plan)" class="mt-5 rounded-full bg-brand-accent/20 px-4 py-2 text-xs font-semibold text-brand-accent hover:bg-brand-accent/30">
+              Edit pricing
+            </button>
+          </div>
+
+          <div *ngIf="editingPricingId === plan.id" class="space-y-4">
+            <h3 class="text-lg font-semibold text-white">Edit {{ plan.name }}</h3>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-slate-400">
+              Normal monthly price (€)
+              <input [(ngModel)]="editingMonthlyPrice" type="number" min="0.01" step="0.01" class="form-input mt-2" />
+            </label>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-slate-400">
+              Sale / first-month price (€)
+              <input [(ngModel)]="editingTrialPrice" type="number" min="0" step="0.01" placeholder="Leave empty for no sale" class="form-input mt-2" />
+            </label>
+            <div class="flex gap-2">
+              <button type="button" (click)="savePricing()" [disabled]="isSavingPricing" class="rounded-full bg-green-500/20 px-4 py-2 text-xs font-semibold text-green-300 hover:bg-green-500/30 disabled:opacity-50">
+                {{ isSavingPricing ? 'Saving...' : 'Save' }}
+              </button>
+              <button type="button" (click)="cancelEditingPricing()" class="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/15">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <app-crm-dashboard></app-crm-dashboard>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+      <div class="eyebrow">Customer Contact Form</div>
+      <h2 class="mt-6 text-2xl font-bold tracking-tight text-white">Contact Submissions</h2>
+      <p class="mt-4 text-base leading-7 text-slate-300">View all customer inquiries sent through the contact form.</p>
+
+      <div *ngIf="contactSubmissions.length === 0" class="mt-6 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+        No contact submissions yet.
+      </div>
+
+      <div *ngIf="contactSubmissions.length > 0" class="mt-8 space-y-4">
+        <div *ngFor="let submission of contactSubmissions" class="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-semibold text-white">{{ submission.name }}</p>
+                <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-bold" [ngClass]="'badge-' + getPriorityColor(submission.timeframe)">
+                  {{ getPriorityLabel(submission.timeframe) }}
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400">{{ submission.email }}</p>
+              <p class="mt-2 text-xs text-slate-500">{{ submission.submittedAt | date: 'short' }}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent">{{ submission.subject }}</p>
+            </div>
+          </div>
+
+          <div class="mt-3 border-t border-white/10 pt-3">
+            <p class="text-sm text-slate-300">{{ submission.message }}</p>
+          </div>
+
+          <div *ngIf="submission.serviceFocus?.length > 0" class="mt-3 flex flex-wrap gap-2">
+            <span *ngFor="let service of submission.serviceFocus" class="inline-flex rounded-full border border-brand-accent/30 bg-brand-accent/10 px-2.5 py-1 text-xs text-brand-accent">
+              {{ service }}
+            </span>
+          </div>
+
+          <div *ngIf="submission.timeframe || submission.cc" class="mt-3 text-xs text-slate-400">
+            <p *ngIf="submission.timeframe" class="font-semibold">Timeline: {{ submission.timeframe }}</p>
+            <p *ngIf="submission.cc">CC: {{ submission.cc }}</p>
+          </div>
+
+          <div class="mt-3 space-y-3">
+            <!-- Previous replies section -->
+            <div *ngIf="submission.replies && submission.replies.length > 0" class="rounded-lg border border-green-500/30 bg-green-500/10 px-3 py-2">
+              <p class="text-xs font-semibold uppercase text-green-300">Replies Sent:</p>
+              <div *ngFor="let reply of submission.replies" class="mt-2 text-xs text-green-200">
+                <p class="font-semibold">{{ reply.sentBy }} - {{ reply.sentAt | date: 'short' }}</p>
+                <p class="mt-1 italic">{{ reply.replyText }}</p>
+                <p *ngIf="reply.templateName" class="mt-1 text-green-300">({{ reply.templateName }})</p>
+              </div>
+            </div>
+
+            <!-- Reply buttons -->
+            <div class="flex flex-wrap gap-2">
+              <button 
+                (click)="openReplyModal(submission.id)" 
+                *ngIf="replyingToSubmissionId !== submission.id"
+                class="inline-flex items-center justify-center rounded-full border border-brand-accent/50 bg-brand-accent/10 px-3 py-2 text-xs font-semibold text-brand-accent transition hover:bg-brand-accent/20">
+                Send Reply
+              </button>
+              <a 
+                [href]="'mailto:' + submission.email" 
+                class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:border-brand-accent hover:bg-white/10">
+                Email Directly
+              </a>
+            </div>
+
+            <!-- Reply modal -->
+            <div *ngIf="replyingToSubmissionId === submission.id" class="mt-4 rounded-lg border border-blue-500/30 bg-blue-500/10 p-4">
+              <p class="mb-3 text-sm font-semibold text-blue-200">Send Reply to {{ submission.name }}</p>
+              
+              <div class="mb-3 space-y-2">
+                <label class="text-xs font-semibold text-slate-300">Select Template:</label>
+                <select 
+                  [(ngModel)]="replyTemplate" 
+                  [ngModelOptions]="{ standalone: true }"
+                  class="w-full rounded border border-white/20 bg-slate-900 px-2 py-2 text-xs text-white">
+                  <option value="custom">Custom Reply</option>
+                  <option *ngFor="let template of replyTemplates" [value]="template.id">{{ template.name }}</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="block text-xs font-semibold text-slate-300">Reply Text:</label>
+                <textarea 
+                  *ngIf="replyTemplate === 'custom'"
+                  [(ngModel)]="replyCustomText"
+                  [ngModelOptions]="{ standalone: true }"
+                  placeholder="Type your custom reply here..."
+                  rows="3"
+                  class="mt-1 w-full rounded border border-white/20 bg-slate-900 px-2 py-2 text-xs text-white placeholder-slate-500"></textarea>
+                <div *ngIf="replyTemplate !== 'custom'" class="mt-1 min-h-[60px] rounded border border-white/10 bg-slate-900/50 px-2 py-2 text-xs text-slate-300">
+                  {{ getReplyText() }}
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button 
+                  (click)="sendReply()" 
+                  [disabled]="isSendingReply"
+                  class="flex-1 rounded bg-green-600/80 px-3 py-2 text-xs font-semibold text-white transition hover:bg-green-600 disabled:opacity-50">
+                  {{ isSendingReply ? 'Sending...' : 'Send Reply' }}
+                </button>
+                <button 
+                  (click)="closeReplyModal()" 
+                  class="flex-1 rounded bg-slate-700/50 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-700">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-white/10 pt-8">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="eyebrow">Email history</p>
+            <h3 class="mt-3 text-xl font-bold text-white">Sent Emails</h3>
+          </div>
+          <p class="text-sm text-slate-400">{{ sentEmails.length }} sent {{ sentEmails.length === 1 ? 'email' : 'emails' }}</p>
+        </div>
+
+        <div *ngIf="sentEmails.length === 0" class="mt-5 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-300">
+          No reply emails have been sent yet.
+        </div>
+
+        <div *ngIf="sentEmails.length > 0" class="mt-5 space-y-3">
+          <article *ngFor="let sentEmail of sentEmails" class="rounded-2xl border border-green-500/20 bg-green-500/5 p-4">
+            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+              <div>
+                <p class="text-sm font-semibold text-white">{{ sentEmail.subject }}</p>
+                <p class="mt-1 text-xs text-slate-300">To: {{ sentEmail.recipient }}<span *ngIf="sentEmail.reply.cc"> · CC: {{ sentEmail.reply.cc }}</span></p>
+                <p class="mt-1 text-xs text-slate-400">From: {{ sentEmail.sender }} · Contact: {{ sentEmail.contactName }}</p>
+              </div>
+              <p class="shrink-0 text-xs text-slate-400">{{ sentEmail.reply.sentAt | date: 'short' }}</p>
+            </div>
+            <p class="mt-3 whitespace-pre-line border-t border-white/10 pt-3 text-sm text-green-100">{{ sentEmail.reply.replyText }}</p>
+            <p class="mt-2 text-xs text-slate-500">Sent by {{ sentEmail.reply.sentBy }}</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+      <div class="eyebrow">Newsletter Broadcast</div>
+      <h2 class="mt-6 text-2xl font-bold tracking-tight text-white">Send to Newsletter Subscribers</h2>
+      <p class="mt-4 text-base leading-7 text-slate-300">Use select all or choose recipients, then send a campaign directly from this portal.</p>
+
+      <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+        <label class="inline-flex items-center gap-3 text-sm text-slate-200">
+          <input
+            type="checkbox"
+            [(ngModel)]="selectAll"
+            (change)="onSelectAllChange()"
+            [ngModelOptions]="{ standalone: true }"
+            class="h-4 w-4 rounded border-white/20 bg-slate-900 text-brand-accent focus:ring-brand-accent"
+          />
+          <span>Select all newsletter subscribers</span>
+        </label>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label *ngFor="let subscriber of newsletterSubscribers" class="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-slate-900/40 px-3 py-2 text-sm text-slate-200">
+            <input
+              type="checkbox"
+              [(ngModel)]="recipientSelection[subscriber.email]"
+              (change)="onRecipientChange()"
+              [ngModelOptions]="{ standalone: true }"
+              class="h-4 w-4 rounded border-white/20 bg-slate-900 text-brand-accent focus:ring-brand-accent"
+            />
+            <span>{{ subscriber.email }}</span>
+          </label>
+        </div>
+      </div>
+
+      <form class="mt-6 space-y-4" (ngSubmit)="sendNewsletter()">
+        <div>
+          <label class="form-label" for="newsletter-subject">Subject</label>
+          <input id="newsletter-subject" name="subject" required [(ngModel)]="subject" class="form-input" />
+        </div>
+
+        <div>
+          <label class="form-label" for="newsletter-message">Message</label>
+          <textarea id="newsletter-message" name="message" required rows="8" [(ngModel)]="message" class="form-input form-textarea"></textarea>
+        </div>
+
+        <button type="submit" [disabled]="isSending" class="inline-flex w-full items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet disabled:cursor-not-allowed disabled:opacity-70">
+          {{ isSending ? 'Sending campaign...' : 'Send Newsletter Campaign' }}
+        </button>
+      </form>
+
+      <p *ngIf="statusMessage" class="mt-6 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">{{ statusMessage }}</p>
+    </div>
+  </div>
+</section>

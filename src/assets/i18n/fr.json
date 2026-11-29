@@ -1,0 +1,105 @@
+{
+  "header": {
+    "home": "Accueil",
+    "services": "Services",
+    "work": "Travaux",
+    "pricing": "Tarification",
+    "privacy": "Confidentialite",
+    "bookCall": "Contactez-nous",
+    "tagline": "Stratégie PR et Réseaux Sociaux"
+  },
+  "hero": {
+    "eyebrow": "Stratégie PR et Réseaux Sociaux Premium",
+    "title": "Nous transformons l'attention de marque en autorité de marché.",
+    "description": "Brandlift aide les entreprises ambitieuses à gagner en pertinence, affiner leur histoire et convertir la visibilité en confiance, demande et leadership de catégorie à long terme.",
+    "exploreWork": "Explorer nos travaux",
+    "getStarted": "Commencer",
+    "stats": [
+      {
+        "value": "Local",
+        "label": "Nous organisons votre communication et nous adaptons aux tendances locales"
+      },
+      {
+        "value": "Professionnel",
+        "label": "Nous travaillons de manière professionnelle pour faire ressortir votre marque de la concurrence"
+      },
+      {
+        "value": "Authentique",
+        "label": "Nous créons des histoires authentiques qui résonnent avec votre public cible"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Ce que nous faisons",
+    "title": "Conçu pour les marques qui ont besoin de plus que la simple notoriété.",
+    "description": "Chaque engagement mélange le récit stratégique, la précision des canaux et l'exécution premium afin que votre marque soit impossible à ignorer.",
+    "coreService": "Service Principal",
+    "list": [
+      {
+        "name": "Relations PR et Médias",
+        "description": "Stratégies de presse construites pour gagner en pertinence, protéger la réputation et rendre votre récit commercialisable.",
+        "deliverables": [
+          "Communiqués de presse et kits de salle de presse",
+          "Sensibilisation médiatique et préparation aux briefings",
+          "Profilage des fondateurs et leadership de pensée"
+        ]
+      },
+      {
+        "name": "Stratégie de Réseaux Sociaux",
+        "description": "Des moteurs de contenu qui rendent vos canaux plus aigus, rapides et persuasifs semaine après semaine.",
+        "deliverables": [
+          "Feuilles de route de croissance des plateformes",
+          "Systèmes éditoriaux et planification des campagnes",
+          "Engagement du public et rapports"
+        ]
+      },
+      {
+        "name": "Identité de Marque et Rédaction",
+        "description": "Systèmes de positionnement et de message qui rendent chaque point de contact aligné, premium et mémorable.",
+        "deliverables": [
+          "Identité verbale et piliers de messagerie",
+          "Copie de lancement et direction de page d'accueil",
+          "Directives de voix et scripts de campagne"
+        ]
+      }
+    ]
+  },
+  "caseStudies": {
+    "eyebrow": "Études de Cas",
+    "title": "Programmes récents qui ont déplacé la perception, la demande et l'autorité.",
+    "description": "Ces blocs de présentation sont structurés pour être premium maintenant et faciles à remplacer ultérieurement avec de vraies images client, rapports ou visuels de lancement."
+  },
+  "footer": {
+    "eyebrow": "Brandlift",
+    "title": "Construisez une présence de marque leader en catégorie qui s'accumule.",
+    "description": "Nous combinons les médias gagnés, la stratégie sociale et les systèmes de marque pour transformer l'attention en autorité à long terme.",
+    "sitemap": "Plan du site",
+    "contact": "Contact",
+    "newsletter": "Infolettre",
+    "newsletterDesc": "Briefings mensuels sur l'autorité de marque, l'élan médiatique et la croissance sociale.",
+    "email": "Votre email",
+    "joinList": "Rejoindre la liste",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "twitter": "X",
+    "address": "Bruxelles, Belgique",
+    "callsAvailable": "Réponses par e-mail du lundi au vendredi",
+    "contactEmail": "brandlift.customerservice@gmail.com"
+  },
+  "about": {
+    "title": "À Propos",
+    "description": "En savoir plus sur Brandlift et notre mission."
+  },
+  "contact": {
+    "title": "Nous Contacter",
+    "description": "Contactez-nous pour une réponse par e-mail."
+  },
+  "insights": {
+    "title": "Aperçus",
+    "description": "Restez à jour avec nos derniers aperçus."
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "description": "Explorez nos travaux récents."
+  }
+}

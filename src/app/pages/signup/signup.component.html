@@ -1,0 +1,79 @@
+<section class="section-shell py-16 sm:py-20">
+  <div class="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+    <div class="eyebrow">Create Account</div>
+    <h1 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">Sign Up</h1>
+    <p class="mt-4 text-base leading-7 text-slate-300">Create your profile to manage your subscription and newsletter preferences.</p>
+
+    <form class="mt-10 grid gap-5 sm:grid-cols-2" (ngSubmit)="onSubmit()">
+      <div class="sm:col-span-2">
+        <label class="form-label" for="signup-name">Full name</label>
+        <input id="signup-name" name="name" required [(ngModel)]="name" class="form-input" />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class="form-label" for="signup-email">Email</label>
+        <input id="signup-email" name="email" type="email" required [(ngModel)]="email" class="form-input" />
+      </div>
+
+      <div>
+        <label class="form-label" for="signup-password">Password</label>
+        <div class="password-field">
+          <input id="signup-password" name="password" [type]="passwordVisible ? 'text' : 'password'" required minlength="8" [(ngModel)]="password" class="form-input password-input" />
+          <button
+            type="button"
+            class="password-toggle"
+            [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="passwordVisible"
+            (click)="passwordVisible = !passwordVisible">
+            <svg *ngIf="!passwordVisible" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+            <svg *ngIf="passwordVisible" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6 0 9.5 6 9.5 6a15 15 0 0 1-3.1 3.8M6.2 6.2C3.9 7.6 2.5 12 2.5 12s3.5 6 9.5 6a10.7 10.7 0 0 0 3-.4M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label class="form-label" for="signup-confirm-password">Confirm password</label>
+        <div class="password-field">
+          <input id="signup-confirm-password" name="confirmPassword" [type]="confirmPasswordVisible ? 'text' : 'password'" required minlength="8" [(ngModel)]="confirmPassword" class="form-input password-input" />
+          <button
+            type="button"
+            class="password-toggle"
+            [attr.aria-label]="confirmPasswordVisible ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="confirmPasswordVisible"
+            (click)="confirmPasswordVisible = !confirmPasswordVisible">
+            <svg *ngIf="!confirmPasswordVisible" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+            <svg *ngIf="confirmPasswordVisible" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0 1 12 6c6 0 9.5 6 9.5 6a15 15 0 0 1-3.1 3.8M6.2 6.2C3.9 7.6 2.5 12 2.5 12s3.5 6 9.5 6a10.7 10.7 0 0 0 3-.4M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="sm:col-span-2 inline-flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">
+        <input type="checkbox" name="newsletter" [(ngModel)]="newsletterSubscribed" class="mt-1 h-4 w-4 rounded border-white/20 bg-slate-900 text-brand-accent focus:ring-brand-accent" />
+        <span>Subscribe me to the newsletter.</span>
+      </label>
+
+      <div class="sm:col-span-2">
+        <button type="submit" [disabled]="isSubmitting" class="inline-flex w-full items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet disabled:cursor-not-allowed disabled:opacity-70">
+          {{ isSubmitting ? 'Creating account...' : 'Create Account' }}
+        </button>
+      </div>
+    </form>
+
+    <p *ngIf="statusMessage" class="mt-6 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">{{ statusMessage }}</p>
+
+    <p class="mt-6 text-sm text-slate-300">
+      Already have an account?
+      <a routerLink="/login" class="font-semibold text-brand-accent transition hover:text-white">Log in</a>
+    </p>
+  </div>
+</section>

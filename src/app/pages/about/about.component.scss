@@ -1,0 +1,33 @@
+body {
+  background-color: #f5f5f5; /* Light background for a modern look */
+  color: #333; /* Dark text for readability */
+  font-family: 'Roboto', sans-serif; /* Material Design font */
+  padding: 20px;
+}
+
+h1, h2, h3 {
+  color: #2c3e50; /* Darker shade for headings */
+}
+
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff; /* White background for content area */
+  border-radius: 8px; /* Rounded corners for a modern feel */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.about-header {
+  margin-bottom: 20px;
+}
+
+.about-content {
+  line-height: 1.6; /* Improved readability */
+}
+
+.about-image {
+  width: 100%;
+  border-radius: 8px; /* Rounded corners for images */
+  margin-top: 20px;
+}

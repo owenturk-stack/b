@@ -1,0 +1,60 @@
+<section class="showcase-page section-shell py-16 sm:py-20">
+  <div class="showcase-hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Creative Showcase</div>
+      <h1 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-5xl">Posters that make people stop and look.</h1>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
+        Explore a selection of poster concepts and campaign visuals created by Brandlift. Every frame is added by our creative team.
+      </p>
+      <a href="/#pricing" class="showcase-cta">Start a project <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="art-card art-card-back"></span>
+      <span class="art-card art-card-front"><span>MAKE<br />IT<br /><b>MEMORABLE</b></span></span>
+    </div>
+  </div>
+
+  <div *ngIf="authService.currentUser$ | async as user" class="admin-upload-panel" [class.hidden-panel]="!user.isAdmin">
+    <ng-container *ngIf="user.isAdmin">
+      <div>
+        <div class="eyebrow">Admin tools</div>
+        <h2 class="mt-3 text-xl font-semibold text-white">Add posters to the showcase</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-300">Upload JPG, PNG, GIF, or WebP files. They will be visible to every visitor.</p>
+      </div>
+      <label class="upload-button" [class.disabled]="isUploading">
+        <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple (change)="handleFileSelection($event)" [disabled]="isUploading" />
+        {{ isUploading ? 'Uploading...' : 'Choose poster images' }}
+      </label>
+    </ng-container>
+  </div>
+
+  <p *ngIf="statusMessage" class="feedback feedback-success" role="status">{{ statusMessage }}</p>
+  <p *ngIf="errorMessage" class="feedback feedback-error" role="alert">{{ errorMessage }}</p>
+
+  <div class="gallery-heading">
+    <div>
+      <div class="eyebrow">Selected work</div>
+      <h2 class="mt-3 text-2xl font-bold text-white sm:text-3xl">Poster gallery</h2>
+    </div>
+    <span class="gallery-count" *ngIf="!isLoading">{{ items.length }} {{ items.length === 1 ? 'example' : 'examples' }}</span>
+  </div>
+
+  <div *ngIf="isLoading" class="gallery-empty">Loading our latest work...</div>
+  <div *ngIf="!isLoading && !items.length" class="gallery-empty">
+    <span class="empty-icon">✦</span>
+    <h3>No posters have been added yet</h3>
+    <p>Our creative team is preparing the first examples. Check back soon.</p>
+  </div>
+
+  <div *ngIf="!isLoading && items.length" class="poster-grid">
+    <article *ngFor="let item of items; let index = index" class="poster-frame" [class.poster-frame-tall]="index % 3 === 1">
+      <div class="frame-inner">
+        <img [src]="item.image" [alt]="item.name" />
+        <div class="frame-caption">
+          <span>{{ item.name }}</span>
+          <button *ngIf="authService.isCurrentUserAdmin()" type="button" class="delete-button" (click)="deleteItem(item)" [attr.aria-label]="'Remove ' + item.name">Remove</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

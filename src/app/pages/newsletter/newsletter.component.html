@@ -1,0 +1,20 @@
+<section class="section-shell py-16 sm:py-20" *ngIf="currentUser as user">
+  <div class="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+    <div class="eyebrow">Newsletter Preferences</div>
+    <h1 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">Email Marketing Preferences</h1>
+    <p class="mt-4 text-base leading-7 text-slate-300">Manage whether {{ user.email }} receives Brandlift PR and social strategy updates.</p>
+
+    <form class="mt-8 space-y-5" (ngSubmit)="savePreference()">
+      <label class="inline-flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">
+        <input type="checkbox" name="newsletter" [(ngModel)]="newsletterSubscribed" class="mt-1 h-4 w-4 rounded border-white/20 bg-slate-900 text-brand-accent focus:ring-brand-accent" />
+        <span>Keep me subscribed to Brandlift newsletters and campaign updates.</span>
+      </label>
+
+      <button type="submit" [disabled]="isSaving" class="inline-flex w-full items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet disabled:cursor-not-allowed disabled:opacity-70">
+        {{ isSaving ? 'Saving...' : 'Save Preference' }}
+      </button>
+    </form>
+
+    <p *ngIf="statusMessage" class="mt-6 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">{{ statusMessage }}</p>
+  </div>
+</section>

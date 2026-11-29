@@ -1,0 +1,105 @@
+{
+  "header": {
+    "home": "Home",
+    "services": "Services",
+    "work": "Work",
+    "pricing": "Pricing",
+    "privacy": "Privacy",
+    "bookCall": "Contact Us",
+    "tagline": "PR and Social Strategy"
+  },
+  "hero": {
+    "eyebrow": "Premium PR and Social Strategy",
+    "title": "We turn brand attention into market authority.",
+    "description": "Brandlift helps ambitious companies earn relevance, sharpen their story, and convert visibility into trust, demand, and long-term category leadership.",
+    "exploreWork": "Explore Work",
+    "getStarted": "Get Started",
+    "stats": [
+      {
+        "value": "Local",
+        "label": "We arrange your communication and adapt to the local trends"
+      },
+      {
+        "value": "Professional",
+        "label": "We work in a professional way to make your brand stand out from the competitors"
+      },
+      {
+        "value": "Authentic",
+        "label": "We create authentic stories that resonate with your target audience"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Designed for brands that need more than generic awareness.",
+    "description": "Every engagement blends strategic narrative, channel precision, and premium execution so your brand feels impossible to ignore.",
+    "coreService": "Core Service",
+    "list": [
+      {
+        "name": "PR & Media Relations",
+        "description": "Press strategies built to earn relevance, protect reputation, and make your narrative marketable.",
+        "deliverables": [
+          "Press releases and newsroom kits",
+          "Media outreach and briefing prep",
+          "Founder profiling and thought leadership"
+        ]
+      },
+      {
+        "name": "Social Media Strategy",
+        "description": "Content engines that make your channels sharper, faster, and more persuasive week after week.",
+        "deliverables": [
+          "Platform growth roadmaps",
+          "Editorial systems and campaign planning",
+          "Audience engagement and reporting"
+        ]
+      },
+      {
+        "name": "Brand Identity & Copywriting",
+        "description": "Positioning and message systems that make every touchpoint feel aligned, premium, and memorable.",
+        "deliverables": [
+          "Verbal identity and messaging pillars",
+          "Launch copy and landing page direction",
+          "Voice guidelines and campaign scripts"
+        ]
+      }
+    ]
+  },
+  "caseStudies": {
+    "eyebrow": "Case Studies",
+    "title": "Recent programs that moved perception, demand, and authority.",
+    "description": "These showcase blocks are structured to feel premium now and easy to replace later with real client imagery, reports, or launch visuals."
+  },
+  "footer": {
+    "eyebrow": "Brandlift",
+    "title": "Build a category-leading brand presence that compounds.",
+    "description": "We combine earned media, social strategy, and brand systems to turn attention into long-term authority.",
+    "sitemap": "Sitemap",
+    "contact": "Contact",
+    "newsletter": "Newsletter",
+    "newsletterDesc": "Monthly briefings on brand authority, media momentum, and social growth.",
+    "email": "Your email",
+    "joinList": "Join the list",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "twitter": "X",
+    "address": "Brussels, Belgium",
+    "callsAvailable": "Email replies Monday to Friday",
+    "contactEmail": "brandlift.customerservice@gmail.com"
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Learn more about Brandlift and our mission."
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "description": "Contact us for an email reply."
+  },
+  "insights": {
+    "title": "Insights",
+    "description": "Stay updated with our latest insights."
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "description": "Explore our recent work."
+  }
+}

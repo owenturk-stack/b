@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(91, 140, 255, 0.8);
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.2);
+}
+
+.plan-card {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.45);
+  padding: 1rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.plan-card:hover {
+  border-color: rgba(91, 140, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.plan-card-default {
+  box-shadow: none;
+}
+
+.plan-card-selected {
+  border-color: rgba(91, 140, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(91, 140, 255, 0.2), 0 10px 30px rgba(15, 23, 42, 0.35);
+}

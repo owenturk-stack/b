@@ -1,0 +1,20 @@
+<div *ngIf="visible"
+  class="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-slate-950/95 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+    <p class="text-sm leading-6 text-slate-300">
+      We use optional Google Analytics to understand site visits and conversions.
+      It only loads if you accept. You can change your choice at any time in Cookie settings.
+      <a routerLink="/privacy" class="font-semibold text-brand-accent underline underline-offset-2 hover:text-white transition">Privacy Policy</a>.
+    </p>
+    <div class="flex shrink-0 gap-3">
+      <button type="button" (click)="decline()"
+        class="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-white/30 hover:text-white">
+        Decline
+      </button>
+      <button type="button" (click)="accept()"
+        class="rounded-full bg-brand-accent px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet">
+        Accept analytics
+      </button>
+    </div>
+  </div>
+</div>

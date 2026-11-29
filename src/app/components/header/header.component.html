@@ -1,0 +1,113 @@
+<header class="sticky top-0 z-50 border-b border-white/10 bg-brand-950/70 backdrop-blur-xl">
+  <div class="section-shell flex flex-wrap items-center justify-between gap-4 py-4">
+    <a routerLink="/" class="flex items-center gap-3">
+      <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 shadow-glow">
+        <img src="assets/brandlift-logo.png" alt="Brandlift logo" class="brand-logo-mark" />
+      </span>
+      <div>
+        <div class="text-lg font-bold tracking-tight text-white">Brandlift</div>
+        <div class="text-xs uppercase tracking-[0.28em] text-slate-400">{{ 'header.tagline' | translate }}</div>
+      </div>
+    </a>
+
+    <nav class="flex flex-wrap items-center gap-6 text-sm text-slate-300" aria-label="Primary">
+      <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-white" class="transition hover:text-white">{{ 'header.home' | translate }}</a>
+      <a href="/#services" class="transition hover:text-white">{{ 'header.services' | translate }}</a>
+      <a routerLink="/showcase" routerLinkActive="text-white" class="transition hover:text-white">Showcase</a>
+      <div class="pricing-menu-wrapper">
+        <a routerLink="/pricing" routerLinkActive="text-white" class="pricing-menu-trigger" aria-haspopup="true">
+          {{ 'header.pricing' | translate }}
+          <svg class="pmt-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+               viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+
+        <div class="pricing-dropdown" role="menu" aria-label="Pricing and sales information">
+          <div class="pricing-dropdown__inner">
+            <a routerLink="/pricing" class="pricing-dropdown__item" role="menuitem">
+              <span class="pdi-title">View plans</span>
+              <span class="pdi-copy">Compare our monthly packages.</span>
+            </a>
+            <a routerLink="/sales" class="pricing-dropdown__item" role="menuitem">
+              <span class="pdi-title">Our sales (kortingen)</span>
+              <span class="pdi-copy">View current offers and sale terms.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a routerLink="/privacy" routerLinkActive="text-white" class="transition hover:text-white">{{ 'header.privacy' | translate }}</a>
+      <ng-container *ngIf="!(authService.currentUser$ | async)">
+        <div class="login-menu-wrapper">
+
+          <!-- Trigger -->
+          <span class="login-menu-trigger" aria-haspopup="true">
+            Log In
+            <svg class="lmt-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+
+          <!-- Dropdown panel -->
+          <div class="login-dropdown" role="menu" aria-label="Authentication options">
+            <div class="login-dropdown__inner">
+
+              <!-- Log In item -->
+              <a routerLink="/login" class="login-dropdown__item" role="menuitem">
+                <span class="ldi-icon-wrap" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                       fill="none" stroke="currentColor" stroke-width="2"
+                       stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <polyline points="10 17 15 12 10 7"/>
+                    <line x1="15" y1="12" x2="3" y2="12"/>
+                  </svg>
+                </span>
+                <span class="ldi-text">Log In</span>
+              </a>
+
+              <!-- Sign Up item -->
+              <a routerLink="/signup" class="login-dropdown__item login-dropdown__item--signup" role="menuitem">
+                <span class="ldi-icon-wrap" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                       fill="none" stroke="currentColor" stroke-width="2"
+                       stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="8.5" cy="7" r="4"/>
+                    <line x1="20" y1="8" x2="20" y2="14"/>
+                    <line x1="23" y1="11" x2="17" y2="11"/>
+                  </svg>
+                </span>
+                <span class="ldi-text">Don't have an account yet? <strong>Sign Up</strong></span>
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <div *ngIf="authService.currentUser$ | async as user" class="profile-menu-wrapper">
+        <button type="button" (click)="toggleMenu()" class="profile-menu-trigger">
+          Hi, {{ user.name }}
+          <span [class.rotate-180]="isMenuOpen" class="profile-menu-caret">⌄</span>
+        </button>
+
+        <div *ngIf="isMenuOpen" class="profile-menu-dropdown">
+          <a routerLink="/subscription" (click)="closeMenu()" class="profile-menu-item">Subscription</a>
+          <a routerLink="/newsletter" (click)="closeMenu()" class="profile-menu-item">Newsletter</a>
+          <a *ngIf="user.isAdmin" routerLink="/admin" (click)="closeMenu()" class="profile-menu-item">Admin Dashboard</a>
+          <button type="button" (click)="logout()" class="profile-menu-item profile-menu-item-button">Log Out</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <app-language-switcher></app-language-switcher>
+      <a routerLink="/contact" class="inline-flex items-center justify-center rounded-full border border-brand-accent/40 bg-brand-accent px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet hover:border-brand-violet">
+        {{ 'header.bookCall' | translate }}
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,45 @@
+body {
+  background-color: #f5f5f5; /* Light background for a modern look */
+  color: #333; /* Dark text for readability */
+  font-family: 'Roboto', sans-serif; /* Material Design font */
+}
+
+h1, h2, h3 {
+  font-weight: 500; /* Medium weight for headings */
+  color: #2c3e50; /* Darker shade for headings */
+}
+
+.insights-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+  background-color: #ffffff; /* White background for content area */
+  border-radius: 8px; /* Rounded corners for a modern touch */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.insight-card {
+  margin: 15px 0;
+  padding: 15px;
+  border: 1px solid #e0e0e0; /* Light border for card separation */
+  border-radius: 5px; /* Rounded corners for cards */
+  transition: transform 0.2s; /* Smooth transition for hover effect */
+}
+
+.insight-card:hover {
+  transform: scale(1.02); /* Slightly enlarge on hover */
+}
+
+.insight-title {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+.insight-description {
+  font-size: 1em;
+  color: #7f8c8d; /* Lighter text for descriptions */
+}
+
+.button {
+  margin-top: 20px;
+}

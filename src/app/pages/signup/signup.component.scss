@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-input {
+  padding-right: 3.25rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0.75rem;
+  display: grid;
+  width: 2rem;
+  height: 100%;
+  place-items: center;
+  color: #94a3b8;
+}
+
+.password-toggle:hover {
+  color: #f8fafc;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid rgba(91, 140, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(91, 140, 255, 0.8);
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.2);
+}

@@ -1,0 +1,25 @@
+<div class="relative">
+  <button 
+    type="button" 
+    (click)="toggleDropdown()" 
+    class="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-slate-300 transition hover:border-brand-accent hover:text-white">
+    <span class="text-xs uppercase tracking-[0.2em]">
+      {{ currentLanguage$ | async }}
+    </span>
+    <span class="text-xs">▼</span>
+  </button>
+
+  <div 
+    *ngIf="isOpen" 
+    class="absolute right-0 mt-2 w-32 rounded-lg border border-white/10 bg-brand-950/95 backdrop-blur-xl shadow-lg z-50">
+    <ng-container *ngFor="let lang of languages">
+      <button 
+        type="button" 
+        (click)="switchLanguage(lang.code)" 
+        class="block w-full px-4 py-2 text-left text-sm text-slate-300 transition hover:bg-white/10 hover:text-white first:rounded-t-lg last:rounded-b-lg"
+        [class.bg-brand-accent/20]="(currentLanguage$ | async) === lang.code">
+        {{ lang.name }}
+      </button>
+    </ng-container>
+  </div>
+</div>

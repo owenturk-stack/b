@@ -1,0 +1,35 @@
+<section class="section-shell py-16 sm:py-20" *ngIf="currentUser as user">
+  <div class="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-slate-950/80 p-6 shadow-panel backdrop-blur-xl sm:p-10">
+    <div class="eyebrow">Client Subscription</div>
+    <h1 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">Hi, {{ user.name }}</h1>
+    <p class="mt-4 text-base leading-7 text-slate-300">Select and manage your Brandlift package from your secure profile.</p>
+
+    <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-4">
+      <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Current package</p>
+      <p class="mt-2 text-sm font-semibold text-white">{{ user.subscriptionPlan || 'No subscription yet' }}</p>
+    </div>
+
+    <p *ngIf="!isAdmin" class="mt-8 rounded-2xl border border-sky-400/30 bg-sky-500/10 px-4 py-3 text-sm text-sky-100">
+      Subscription changes are applied through checkout for client accounts. Admin accounts can still adjust plans manually.
+    </p>
+
+    <form *ngIf="isAdmin" class="mt-8 space-y-5" (ngSubmit)="saveSubscription()">
+      <div>
+        <label class="form-label" for="subscription-plan">PR and Social package</label>
+        <select id="subscription-plan" name="subscriptionPlan" [(ngModel)]="selectedPlan" class="form-input">
+          <option *ngFor="let plan of plans" [value]="plan">{{ plan }}</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="isSaving" class="inline-flex w-full items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet disabled:cursor-not-allowed disabled:opacity-70">
+        {{ isSaving ? 'Saving...' : 'Save Subscription' }}
+      </button>
+    </form>
+
+    <a *ngIf="!isAdmin" routerLink="/checkout" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-violet">
+      Go To Checkout
+    </a>
+
+    <p *ngIf="statusMessage" class="mt-6 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200">{{ statusMessage }}</p>
+  </div>
+</section>

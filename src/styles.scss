@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-accent: 91 140 255;
+  --brand-violet: 139 92 246;
+}
+
+html[data-theme='holiday'] {
+  --brand-accent: 206 151 64;
+  --brand-violet: 139 95 158;
+  --season-button: #805508;
+  --season-decoration: url('./assets/themes/holiday.svg');
+  --season-background: #18131b;
+  --season-glow: rgba(215, 164, 77, 0.22);
+  --season-secondary: rgba(141, 98, 167, 0.18);
+}
+
+html[data-theme='christmas'] {
+  --brand-accent: 205 84 89;
+  --brand-violet: 67 145 105;
+  --season-button: #a52e38;
+  --season-decoration: url('./assets/themes/christmas.svg');
+  --season-background: #111b19;
+  --season-glow: rgba(193, 65, 75, 0.24);
+  --season-secondary: rgba(71, 158, 111, 0.2);
+}
+
+html[data-theme='halloween'] {
+  --brand-accent: 225 126 55;
+  --brand-violet: 154 98 203;
+  --season-button: #944200;
+  --season-decoration: url('./assets/themes/halloween.svg');
+  --season-background: #18121d;
+  --season-glow: rgba(225, 126, 55, 0.22);
+  --season-secondary: rgba(154, 98, 203, 0.2);
+}
+
+html[data-theme='summer'] {
+  --brand-accent: 42 160 178;
+  --brand-violet: 233 156 81;
+  --season-button: #006275;
+  --season-decoration: url('./assets/themes/summer.svg');
+  --season-background: #0c1920;
+  --season-glow: rgba(42, 160, 178, 0.23);
+  --season-secondary: rgba(233, 156, 81, 0.17);
+}
+
+html[data-theme='fall'] {
+  --brand-accent: 209 126 66;
+  --brand-violet: 163 89 83;
+  --season-button: #944425;
+  --season-decoration: url('./assets/themes/fall.svg');
+  --season-background: #1b1514;
+  --season-glow: rgba(209, 126, 66, 0.22);
+  --season-secondary: rgba(163, 89, 83, 0.19);
+}
+
+html[data-theme='spring'] {
+  --brand-accent: 75 171 129;
+  --brand-violet: 191 119 172;
+  --season-button: #006c49;
+  --season-decoration: url('./assets/themes/spring.svg');
+  --season-background: #101b19;
+  --season-glow: rgba(75, 171, 129, 0.22);
+  --season-secondary: rgba(191, 119, 172, 0.18);
+}
+
+html[data-theme]:not([data-theme='default']) .site-shell {
+  background:
+    radial-gradient(ellipse at 12% 2%, var(--season-glow), transparent 34rem),
+    radial-gradient(ellipse at 90% 10%, var(--season-secondary), transparent 32rem),
+    var(--season-background);
+}
+
+html[data-theme]:not([data-theme='default']) .glass-panel {
+  border-color: rgb(var(--brand-accent) / 0.22);
+}
+
+html[data-theme]:not([data-theme='default']) .bg-brand-accent.text-white {
+  background-color: var(--season-button);
+}
+
+html[data-theme]:not([data-theme='default']) .bg-brand-accent.text-white:hover {
+  filter: brightness(1.05);
+}
+
+html[data-theme]:not([data-theme='default']) .site-shell::before,
+html[data-theme]:not([data-theme='default']) .site-shell::after {
+  content: '';
+  position: fixed;
+  z-index: 20;
+  width: clamp(120px, 16vw, 230px);
+  aspect-ratio: 300 / 290;
+  background: var(--season-decoration) no-repeat center / contain;
+  pointer-events: none;
+}
+
+html[data-theme]:not([data-theme='default']) .site-shell::before {
+  top: 5rem;
+  right: 0;
+  opacity: 0.65;
+}
+
+html[data-theme]:not([data-theme='default']) .site-shell::after {
+  bottom: 4rem;
+  left: 0;
+  opacity: 0.32;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 640px) {
+  html[data-theme]:not([data-theme='default']) .site-shell::before {
+    top: 8rem;
+    opacity: 0.4;
+  }
+
+  html[data-theme]:not([data-theme='default']) .site-shell::after {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top, rgba(91, 140, 255, 0.16), transparent 28%),
+      radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.12), transparent 24%),
+      #0b0f19;
+    color: #e5eefb;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: rgba(91, 140, 255, 0.35);
+    color: #f8fbff;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-white/5 shadow-panel backdrop-blur-xl;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-300;
+  }
+}

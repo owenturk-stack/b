@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "title": "Social Media Management",
+        "description": "Comprehensive management of your social media platforms to enhance brand visibility and engagement.",
+        "icon": "social_media_icon.svg"
+    },
+    {
+        "id": 2,
+        "title": "Public Relations Strategy",
+        "description": "Tailored PR strategies to build and maintain a positive public image for your brand.",
+        "icon": "pr_strategy_icon.svg"
+    },
+    {
+        "id": 3,
+        "title": "Content Creation",
+        "description": "High-quality content creation services including blogs, articles, and multimedia to engage your audience.",
+        "icon": "content_creation_icon.svg"
+    },
+    {
+        "id": 4,
+        "title": "Brand Development",
+        "description": "Strategic brand development services to establish a strong and recognizable brand identity.",
+        "icon": "brand_development_icon.svg"
+    },
+    {
+        "id": 5,
+        "title": "Crisis Management",
+        "description": "Expert crisis management services to protect your brand's reputation during challenging times.",
+        "icon": "crisis_management_icon.svg"
+    }
+]

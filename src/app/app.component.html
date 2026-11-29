@@ -1,0 +1,9 @@
+<div class="site-shell min-h-screen bg-brand-950 text-slate-100">
+  <app-header></app-header>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+  <app-footer (manageCookies)="cookieBanner.openPreferences()"></app-footer>
+  <app-cookie-banner #cookieBanner></app-cookie-banner>
+  <app-chat-bot></app-chat-bot>
+</div>

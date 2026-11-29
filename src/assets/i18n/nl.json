@@ -1,0 +1,105 @@
+{
+  "header": {
+    "home": "Home",
+    "services": "Diensten",
+    "work": "Werk",
+    "pricing": "Prijzen",
+    "privacy": "Privacybeleid",
+    "bookCall": "Contact opnemen",
+    "tagline": "PR en Social Media Strategie"
+  },
+  "hero": {
+    "eyebrow": "Premium PR en Social Media Strategie",
+    "title": "Wij zetten merkattentie om in marktautoriteit.",
+    "description": "Brandlift helpt ambitieuze bedrijven relevantie te verwerven, hun verhaal scherp te stellen en zichtbaarheid om te zetten in vertrouwen, vraag en langdurig categorisch leiderschap.",
+    "exploreWork": "Verken ons werk",
+    "getStarted": "Aan de slag",
+    "stats": [
+      {
+        "value": "Lokaal",
+        "label": "We organiseren uw communicatie en passen ons aan aan lokale trends"
+      },
+      {
+        "value": "Professioneel",
+        "label": "We werken op een professionele manier om uw merk uit de concurrentie op te laten steken"
+      },
+      {
+        "value": "Authentiek",
+        "label": "We creëren authentieke verhalen die resonate met uw doelpubliek"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Wat we doen",
+    "title": "Ontworpen voor merken die meer nodig hebben dan generieke bekendheid.",
+    "description": "Elke samenwerking combineert strategisch verhaal, kanaalprecisie en premium uitvoering zodat uw merk onmogelijk te negeren is.",
+    "coreService": "Kernservice",
+    "list": [
+      {
+        "name": "PR en Media Relations",
+        "description": "Persstrategieën gebouwd om relevant te worden, reputatie te beschermen en uw verhaal verkoopbaar te maken.",
+        "deliverables": [
+          "Persberichten en persbureau kits",
+          "Mediabereik en voorbereiding briefings",
+          "Profiel van oprichters en gedachtenleiderschap"
+        ]
+      },
+      {
+        "name": "Social Media Strategie",
+        "description": "Inhoudsengines die uw kanalen scherper, sneller en meer overtuigend maken week na week.",
+        "deliverables": [
+          "Groeikamers voor platforms",
+          "Redactionele systemen en campagneplanning",
+          "Publieksengagement en rapportage"
+        ]
+      },
+      {
+        "name": "Merkidentiteit en Copywriting",
+        "description": "Positionerings- en berichtensystemen die elk contactpunt afgestemd, premium en memorabel maken.",
+        "deliverables": [
+          "Verbale identiteit en berichtpilaren",
+          "Launchcopy en startpaginarichting",
+          "Richtlijnen voor stem en campagnescripts"
+        ]
+      }
+    ]
+  },
+  "caseStudies": {
+    "eyebrow": "Casestudy's",
+    "title": "Recent programma's die waarneming, vraag en autoriteit hebben verschoven.",
+    "description": "Deze showcaseblokken zijn nu gestructureerd om premium te voelen en later gemakkelijk te vervangen door echte klantafbeeldingen, rapporten of lanceerschetsen."
+  },
+  "footer": {
+    "eyebrow": "Brandlift",
+    "title": "Bouw een merkpresentatie die categorieleider is en toeneemt.",
+    "description": "We combineren verdiende media, sociale strategie en merksystemen om aandacht om te zetten in langdurige autoriteit.",
+    "sitemap": "Sitemap",
+    "contact": "Contact",
+    "newsletter": "Nieuwsbrief",
+    "newsletterDesc": "Maandelijkse briefings over merkautoriteit, media-momentum en sociale groei.",
+    "email": "Uw e-mailadres",
+    "joinList": "Meld je aan",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "twitter": "X",
+    "address": "Brussel, België",
+    "callsAvailable": "E-mailreacties maandag tot vrijdag",
+    "contactEmail": "brandlift.customerservice@gmail.com"
+  },
+  "about": {
+    "title": "Over Ons",
+    "description": "Leer meer over Brandlift en onze missie."
+  },
+  "contact": {
+    "title": "Contact Opnemen",
+    "description": "Neem contact met ons op voor een e-mailreactie."
+  },
+  "insights": {
+    "title": "Inzichten",
+    "description": "Blijf op de hoogte van onze nieuwste inzichten."
+  },
+  "portfolio": {
+    "title": "Portefeuille",
+    "description": "Verken ons recente werk."
+  }
+}

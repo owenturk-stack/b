@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "title": "Project Alpha",
+        "description": "A comprehensive social media strategy for a tech startup.",
+        "image": "assets/project-placeholder.svg",
+        "link": "https://example.com/project-alpha"
+    },
+    {
+        "id": 2,
+        "title": "Project Beta",
+        "description": "Brand awareness campaign for a local restaurant chain.",
+        "image": "assets/project-placeholder.svg",
+        "link": "https://example.com/project-beta"
+    },
+    {
+        "id": 3,
+        "title": "Project Gamma",
+        "description": "Influencer marketing collaboration for a fashion brand.",
+        "image": "assets/project-placeholder.svg",
+        "link": "https://example.com/project-gamma"
+    },
+    {
+        "id": 4,
+        "title": "Project Delta",
+        "description": "Social media management for a non-profit organization.",
+        "image": "assets/project-placeholder.svg",
+        "link": "https://example.com/project-delta"
+    },
+    {
+        "id": 5,
+        "title": "Project Epsilon",
+        "description": "Content creation and strategy for an e-commerce platform.",
+        "image": "assets/project-placeholder.svg",
+        "link": "https://example.com/project-epsilon"
+    }
+]
